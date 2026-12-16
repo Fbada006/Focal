@@ -53,7 +53,6 @@ import org.koin.core.parameter.parametersOf
 @Composable
 fun SchedulesRoute(
     onOpenEditor: (id: String?) -> Unit,
-    onBack: () -> Unit,
     viewModel: SchedulesViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -63,7 +62,7 @@ fun SchedulesRoute(
         }
     }
     Scaffold(
-        topBar = { FocalTopBar("Schedules", onBack = onBack) },
+        topBar = { FocalTopBar("Schedules") },
         floatingActionButton = {
             ExtendedFloatingActionButton(onClick = { viewModel.onIntent(SchedulesIntent.NewClicked) }) { Text("New Schedule") }
         },

@@ -31,7 +31,7 @@ struct iOSApp: App {
 }
 
 /// Shows the "Open Focal" notification the Shield Action extension posts while the user is already
-/// in Focal; tapping it anywhere else opens Focal as usual (T16).
+/// in Focal; tapping it anywhere else opens Focal and selects the Home tab (T16).
 private final class NotificationRouter: NSObject, UNUserNotificationCenterDelegate {
     func userNotificationCenter(
         _ center: UNUserNotificationCenter,
@@ -39,5 +39,18 @@ private final class NotificationRouter: NSObject, UNUserNotificationCenterDelega
         withCompletionHandler completionHandler: @escaping (UNNotificationPresentationOptions) -> Void
     ) {
         completionHandler([.banner, .sound])
+    }
+
+    func userNotificationCenter(
+        _ center: UNUserNotificationCenter,
+        didReceive response: UNNotificationResponse,
+        withCompletionHandler completionHandler: @escaping () -> Void
+    ) {
+        if response.notification.request.identifier == "open-focal" {
+            DispatchQueue.main.async {
+                MainViewControllerKt.openHomeTab()
+            }
+        }
+        completionHandler()
     }
 }

@@ -45,7 +45,7 @@ class MainActivity : ComponentActivity() {
     companion object {
         private const val EXTRA_ENTRY_SCREEN = "io.disruption.focal.ENTRY_SCREEN"
 
-        /** Opens Focal on [screen], on top of Home, reusing the running activity if there is one. */
+        /** Opens Focal on the tab for [screen], reusing the running activity if there is one. */
         fun intentFor(context: Context, screen: EntryScreen): Intent =
             Intent(context, MainActivity::class.java)
                 .putExtra(EXTRA_ENTRY_SCREEN, screen.name)

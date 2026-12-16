@@ -12,6 +12,7 @@ import android.view.accessibility.AccessibilityNodeInfo
 import android.view.accessibility.AccessibilityWindowInfo
 import io.disruption.focal.FocalApplication
 import io.disruption.focal.MainActivity
+import io.disruption.focal.ui.EntryScreen
 import io.disruption.focal.core.blocking.BlockingEngine
 import io.disruption.focal.core.blocking.Shielded
 import io.disruption.focal.core.website.AddressBarReading
@@ -66,10 +67,7 @@ class FocalAccessibilityService : AccessibilityService() {
             service = this,
             onClose = { close(engine) },
             onOpenFocal = {
-                startActivity(
-                    Intent(this, MainActivity::class.java)
-                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
-                )
+                startActivity(MainActivity.intentFor(this, EntryScreen.Home))
                 engine.onForeground(null)
             },
         )
