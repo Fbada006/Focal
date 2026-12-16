@@ -22,14 +22,14 @@ import io.disruption.focal.ui.components.SectionTitle
 import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun StatsRoute(onBack: () -> Unit, viewModel: StatsViewModel = koinViewModel()) {
+fun StatsRoute(viewModel: StatsViewModel = koinViewModel()) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    StatsScreen(state, onBack)
+    StatsScreen(state)
 }
 
 @Composable
-fun StatsScreen(state: StatsState, onBack: () -> Unit) {
-    Scaffold(topBar = { FocalTopBar("Stats", onBack = onBack) }) { padding ->
+fun StatsScreen(state: StatsState) {
+    Scaffold(topBar = { FocalTopBar("Stats") }) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).verticalScroll(rememberScrollState())) {
             SectionTitle("Focus time")
             TileRow(Tile("Today", state.focusToday), Tile("This week", state.focusThisWeek))

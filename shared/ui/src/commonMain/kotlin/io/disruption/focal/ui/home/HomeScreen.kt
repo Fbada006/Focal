@@ -24,7 +24,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import io.disruption.focal.core.model.Strictness
 import io.disruption.focal.ui.components.EmptyMessage
-import io.disruption.focal.ui.components.FocalTopBar
 import io.disruption.focal.ui.components.SectionTitle
 import io.disruption.focal.ui.mvi.CollectEffects
 import io.disruption.focal.ui.permissions.OnResume
@@ -34,11 +33,8 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun HomeRoute(
     onOpenStart: () -> Unit,
-    onOpenBlockLists: () -> Unit,
     onOpenExitCountdown: (sessionId: String) -> Unit,
     onOpenEditSession: (sessionId: String) -> Unit,
-    onOpenSchedules: () -> Unit,
-    onOpenStats: () -> Unit,
     onOpenHelp: () -> Unit,
     sessionActions: @Composable (RunningSessionRow) -> Unit = {},
     viewModel: HomeViewModel = koinViewModel(),
@@ -47,9 +43,6 @@ fun HomeRoute(
     CollectEffects(viewModel) { effect ->
         when (effect) {
             HomeEffect.OpenStart -> onOpenStart()
-            HomeEffect.OpenBlockLists -> onOpenBlockLists()
-            HomeEffect.OpenSchedules -> onOpenSchedules()
-            HomeEffect.OpenStats -> onOpenStats()
             HomeEffect.OpenHelp -> onOpenHelp()
             is HomeEffect.OpenExitCountdown -> onOpenExitCountdown(effect.sessionId)
             is HomeEffect.OpenEditSession -> onOpenEditSession(effect.sessionId)
@@ -69,19 +62,13 @@ fun HomeScreen(
     onIntent: (HomeIntent) -> Unit,
     sessionActions: @Composable (RunningSessionRow) -> Unit = {},
 ) {
-    Scaffold(
-        topBar = {
-            FocalTopBar(
-                title = "Focal",
-                actions = {
-                    TextButton(onClick = { onIntent(HomeIntent.StatsClicked) }) { Text("Stats") }
-                    TextButton(onClick = { onIntent(HomeIntent.SchedulesClicked) }) { Text("Schedules") }
-                    TextButton(onClick = { onIntent(HomeIntent.BlockListsClicked) }) { Text("Block Lists") }
-                },
-            )
-        },
-    ) { padding ->
+    Scaffold { padding ->
         Column(Modifier.fillMaxSize().padding(padding)) {
+            Text(
+                "Focal",
+                style = MaterialTheme.typography.headlineLarge,
+                modifier = Modifier.padding(start = 16.dp, top = 16.dp, bottom = 8.dp),
+            )
             state.brokenWarning?.let { warning ->
                 Card(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp),

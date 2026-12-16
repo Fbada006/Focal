@@ -26,7 +26,6 @@ import org.koin.compose.viewmodel.koinViewModel
 @Composable
 fun BlockListsRoute(
     onOpenEditor: (id: String) -> Unit,
-    onBack: (() -> Unit)? = null,
     viewModel: BlockListsViewModel = koinViewModel(),
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -35,17 +34,16 @@ fun BlockListsRoute(
             is BlockListsEffect.OpenEditor -> onOpenEditor(effect.id)
         }
     }
-    BlockListsScreen(state, viewModel::onIntent, onBack)
+    BlockListsScreen(state, viewModel::onIntent)
 }
 
 @Composable
 fun BlockListsScreen(
     state: BlockListsState,
     onIntent: (BlockListsIntent) -> Unit,
-    onBack: (() -> Unit)? = null,
 ) {
     Scaffold(
-        topBar = { FocalTopBar("Block Lists", onBack = onBack) },
+        topBar = { FocalTopBar("Block Lists") },
         floatingActionButton = {
             ExtendedFloatingActionButton(onClick = { onIntent(BlockListsIntent.NewClicked) }) {
                 Text("New Block List")
