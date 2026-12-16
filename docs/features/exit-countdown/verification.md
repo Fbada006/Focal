@@ -7,7 +7,7 @@ Mark every box with `[x]` when the check passes. If a check fails, leave it empt
 ## Setup
 
 - Install the build on an Android phone, an Android tablet, an iPhone and an iPad.
-- Start a Delayed Focus Session of at least 1 hour from a Block List with at least one item.
+- Start a Delayed Focus Session from a Block List with at least one item. Use a session under 1 hour (for example 45 min) to check the seconds, and a session of 1 hour or more to check the hour format.
 - On Home, tap "End early" to open the Exit Countdown.
 - Run the checks below on each platform. A line with four boxes needs a result on all four devices.
 - For C4, turn on the system reduce-motion setting: Android "Remove animations", iOS "Reduce Motion".
@@ -28,14 +28,14 @@ Mark every box with `[x]` when the check passes. If a check fails, leave it empt
   - [ ] Android phone  [ ] Android tablet  [ ] iPhone  [ ] iPad
 - **B2.** The ring shrinks smoothly as time passes and follows the time left. It does not jump only once per second. It matches the number at each second.
   - [ ] Android phone  [ ] Android tablet  [ ] iPhone  [ ] iPad
-- **B3.** The session line shows the session's name and its time left. The time left ticks each second and uses the same format as Home (for example "42 min 12 s left").
+- **B3.** The session line shows the session's name and its time left in the same format as Home. Under 1 hour the time left ticks each second (for example "42 min 12 s left"). At 1 hour or more it shows hours and minutes and changes once per minute with no seconds (for example "1 h 05 min left").
   - [ ] Android phone  [ ] Android tablet  [ ] iPhone  [ ] iPad
 - **B4.** "End session" stays disabled until the wait ends. "Keep going" and the back arrow are usable during the wait.
   - [ ] Android phone  [ ] Android tablet  [ ] iPhone  [ ] iPad
 
 ## C. End state, animation and haptic
 
-- **C1.** When the wait ends, the ring is empty on the neutral circle and shows "Time's up" instead of "0". The prompt changes to "You can end it now.". The session line stays visible and keeps ticking.
+- **C1.** When the wait ends, the ring is empty on the neutral circle and shows "Time's up" instead of "0". The prompt changes to "You can end it now.". The session line stays visible and keeps updating.
   - [ ] Android phone  [ ] Android tablet  [ ] iPhone  [ ] iPad
 - **C2.** "End session" becomes enabled at the end of the wait and stays enabled.
   - [ ] Android phone  [ ] Android tablet  [ ] iPhone  [ ] iPad

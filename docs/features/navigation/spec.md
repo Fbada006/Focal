@@ -26,7 +26,7 @@ Home keeps navigation inside its own top bar: three text buttons (Stats, Schedul
 | Start a Focus Session | no | no, back arrow |
 | Block List editor | no | no, back arrow |
 | Schedule editor | no | no, back arrow |
-| Exit Countdown | no | no |
+| Exit Countdown | no | no, back arrow |
 | "Why did my session stop?" | no | no, back arrow |
 | Onboarding | no | no |
 

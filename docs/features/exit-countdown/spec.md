@@ -39,7 +39,7 @@ From top to bottom:
 
 ### End state and session line
 
-3. **The screen shows the Focus Session the user goes back to on one line under the ring:** `You'll go back to <name> · <time left>`. The time left ticks each second and uses the same format as Home (for example `42 min 12 s left`). The line stays visible in the end state: if the user does not confirm, the session keeps running. If the session's planned end passes during the countdown, the screen closes as it does today.
+3. **The screen shows the Focus Session the user goes back to on one line under the ring:** `You'll go back to <name> · <time left>`. The time left uses the same format as Home: under 1 hour it shows minutes and seconds and ticks each second (for example `42 min 12 s left`); at 1 hour or more it shows hours and minutes with no seconds and changes once per minute (for example `1 h 05 min left`). The line stays visible in the end state: if the user does not confirm, the session keeps running. If the session's planned end passes during the countdown, the screen closes as it does today.
 4. **The end state:** the ring text changes from the number to **"Time's up"**, in a smaller text style so it fits inside the circle. The sentence above the ring changes from "Take a moment. Do you really want to stop?" to **"You can end it now."**.
 
 ### Style and feedback
@@ -63,7 +63,7 @@ From top to bottom:
 - [ ] The ring starts full at 30 s, shrinks smoothly, and is empty at the end; the number changes once per second.
 - [ ] The ring is indigo on a neutral track, and "Time's up" replaces "0" inside the ring.
 - [ ] The prompt changes to "You can end it now." when the wait ends.
-- [ ] The session line shows "You'll go back to <name> · <time left>" and ticks each second.
+- [ ] The session line shows "You'll go back to <name> · <time left>" in Home's format: minutes and seconds below 1 hour, hours and minutes from 1 hour on.
 - [ ] "End session" enables with one soft pulse and one light haptic; reduce motion skips the pulse; haptics off skips the haptic.
 - [ ] In the cancelled state, the ring is full, the number is 30, and the restart button is shown.
 - [ ] The v1 rules still hold: Confirm stays disabled until the wait ends, leaving cancels, and the session keeps running until the user confirms.
